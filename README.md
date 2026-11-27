@@ -1,2 +1,2 @@
-# Everyday v3.6.5 iOS/Android web preview
-Guest-only static PWA. Deploy only these static files over HTTPS. No local identity backend, test databases or APK keys included. Safari: Share, Add to Home Screen, Open as Web App if shown, Add. iOS/iPadOS 16.4+ supports Home Screen web push subject to permissions and the existing pilot notification server; real Apple hardware delivery not tested. Data stays in the installed web app browser storage; no account sync or portable backup yet. Use synthetic test records. No paid builds.
+# Everyday v3.7.0 guest PWA preview
+Same iOS and Android installation support as v3.6.5. New offline passphrase-protected AES-256-GCM portable backups. Restore adds new records only; duplicates and conflicts are skipped. No account sync; backup excludes credentials, audit history and appearance preferences. Keep backup file and passphrase separately. Use synthetic records in this preview. Physical device backup and push delivery not verified.

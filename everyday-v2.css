@@ -687,3 +687,9 @@ body[data-everyday-view="home"] .smart-tool:active,body[data-everyday-view="home
 #ios-install-tip[hidden]{display:none!important}
 @supports(padding:max(0px)){@media(max-width:700px){.main{padding-left:max(17px,env(safe-area-inset-left));padding-right:max(17px,env(safe-area-inset-right))}.bottom-nav{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}}}
 @media(max-width:700px){textarea,input:not([type=checkbox]):not([type=radio]),select{font-size:16px}}
+
+/* Everyday Vault v3.7 */
+.vault-intro{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--ed-soft,#e7f0ea);color:var(--ed-text,#285d52);margin:10px 0 14px}
+.vault-intro svg{width:28px;height:28px;flex-shrink:0}.vault-intro small,.vault-choice small,.vault-card small{display:block;font-weight:400;line-height:1.45;margin-top:4px;color:var(--muted)}
+.vault-choice{margin:10px 0;min-height:64px}.vault-choice strong,.vault-card strong{font-size:14px}.vault-choice span:nth-child(2),.vault-card span:nth-child(2){flex:1}.vault-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.vault-summary div{border:1px solid var(--line);background:var(--paper);padding:14px;border-radius:14px}.vault-summary strong{font-size:23px;display:block;color:var(--teal)}.vault-summary small{color:var(--muted);font-size:12px}.vault-error{font-size:12px;color:var(--warn,#866418);line-height:1.5;min-height:1em}.dialog #vault-file{width:100%;font-size:14px;min-height:44px}
+html[data-theme="dark"] .vault-intro{background:var(--ed-dark);color:var(--ed-light)}

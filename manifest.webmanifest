@@ -1,1 +1,37 @@
-{"name":"Everyday — Less to think about","short_name":"Everyday","description":"Save it once. Follow it through.","start_url":"./","scope":"./","display":"standalone","background_color":"#f8f8f5","theme_color":"#f8f8f5","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "Everyday — Your personal assistant",
+  "short_name": "Everyday",
+  "description": "Less thinking. More living. Save what's important and keep it moving.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F7F4",
+  "theme_color": "#39786F",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "id": "./"
+}

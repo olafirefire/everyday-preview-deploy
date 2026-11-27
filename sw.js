@@ -1,9 +1,9 @@
-const CACHE='everyday-prototype-v1-6';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='everyday-public-v3-6-5';
+const ASSETS=['./','./index.html','./everyday-v2.css','./push-client.js','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
- e.respondWith(fetch(e.request).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return res}).catch(()=>caches.match(e.request).then(m=>m||caches.match('./index.html'))))});
+self.addEventListener('fetch',e=>{if(new URL(e.request.url).pathname.startsWith('/api/'))return;if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
+ e.respondWith(fetch(e.request).then(res=>{if(res.ok&&ASSETS.some(a=>new URL(a,self.registration.scope).pathname===new URL(e.request.url).pathname)&&!res.headers.get('Cache-Control')?.includes('no-store')){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return res}) .catch(()=>caches.match(e.request).then(m=>m||(e.request.mode==='navigate'?caches.match('./index.html'):Response.error()))))});
 self.addEventListener('notificationclick',event=>{
  event.notification.close();const id=event.notification.data?.id||'';
  const url=new URL('./',self.registration.scope);
@@ -13,8 +13,9 @@ self.addEventListener('notificationclick',event=>{
 self.addEventListener('push',event=>{
  let data={};try{data=event.data?.json()||{}}catch{}
  const id=typeof data.id==='string'&&/^[a-f0-9-]{36}$/i.test(data.id)?data.id:'';
- event.waitUntil(self.registration.showNotification('Everyday reminder',{
-  body:'Something you saved needs your attention.',icon:'./icon.svg',badge:'./icon.svg',tag:'everyday-push-'+id,
+ const test=data.kind==='test';
+ event.waitUntil(self.registration.showNotification(test?'Everyday test alert':'Everyday reminder',{
+  body:test?'This device can receive background notifications.':'Something you saved needs your attention.',icon:'./icon-192.png',badge:'./icon-192.png',tag:(test?'everyday-push-test':'everyday-push-'+id),
   data:{id},actions:[{action:'open',title:'Open'},{action:'snooze',title:'10-min snooze'},{action:'done',title:'Done'}]
  }));
 });

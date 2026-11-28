@@ -1,2 +1,3 @@
-# Everyday v4.5.0 guest web app
+# Everyday v4.5.1 guest web app
 Offline-first local records, Mind Dump, Discover, spoken-time interpretation, plan removal, People, insights, conversational commands, fortnightly reminders, focus sessions and separate passphrase-protected notes. No account sync. Private Space encrypted export is separate from Vault; in-app private restore is not available. Native widgets and physical device push delivery are not verified. Keep backups and passphrases safe.
+Unified daypart greeting and progress panel; accessible progress retained.

@@ -926,3 +926,41 @@ html[data-theme=dark] .discover-restore{background:var(--ed-dark,#294238);color:
 
 .person-group{border:1px solid var(--line);border-radius:14px;margin:9px 0;padding:10px}.person-group summary{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:44px}.person-group summary strong{flex:1}.person-group summary small{color:var(--muted);font-size:12px}.person-records{margin-top:8px}#my-people[hidden]{display:none!important}
 .focus-clock{font-size:clamp(42px,12vw,72px);font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.06em;text-align:center;padding:25px;color:var(--ed-text,#39786f);border:1px solid var(--line);border-radius:24px;margin:12px 0}.private-list{display:grid;gap:8px;margin:12px 0}.private-note{border:1px solid var(--line);border-radius:12px;padding:12px}.private-note p{white-space:pre-wrap;overflow-wrap:anywhere}.private-note button{min-height:44px}#focus-mode[hidden]{display:none!important}
+/* Unified daypart card: retain actual progress and accessibility, retire the second surface. */
+html[data-palette] body[data-everyday-view=home] .hero{position:relative;isolation:isolate;overflow:hidden;display:block;min-height:0;padding:20px 22px 13px;border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(145deg,#285044 0%,#43775b 64%,#739568 100%);color:#fff;box-shadow:0 8px 22px -15px #183a32}
+html[data-palette] body[data-everyday-view=home] .hero[data-period=morning]{background:radial-gradient(ellipse at 90% 10%,#cfad79 0%,transparent 47%),linear-gradient(143deg,#515b40 0%,#667b4e 55%,#8b9864 100%)}
+html[data-palette] body[data-everyday-view=home] .hero[data-period=afternoon]{background:radial-gradient(ellipse at 91% 8%,#8dbba8 0%,transparent 49%),linear-gradient(140deg,#285044,#477b68 63%,#658d75)}
+html[data-palette] body[data-everyday-view=home] .hero[data-period=evening]{background:radial-gradient(ellipse at 88% 29%,#7ea9a53b,transparent 48%),linear-gradient(159deg,#202f50 0%,#29455d 43%,#30604f 82%,#4d7953 100%);border-color:#ffffff1c}
+html[data-palette][data-theme=dark] body[data-everyday-view=home] .hero{filter:none}
+body[data-everyday-view=home] .hero::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 77% 116%,#b4cdb43d 0%,transparent 57%)}
+html[data-palette] body[data-everyday-view=home] .hero h1,html[data-palette] body[data-everyday-view=home] .hero h1 em{position:relative;z-index:2;color:#fff!important;line-height:1.15;margin:0;font-size:clamp(24px,3.3vw,42px);letter-spacing:-.8px}
+html[data-palette] body[data-everyday-view=home] .hero #living-greeting{position:relative;z-index:2;color:#f1f5f0!important;white-space:nowrap;font-size:13px;margin:5px 0 0;line-height:1.4}
+html[data-palette] body[data-everyday-view=home] .hero .day-symbol,html[data-palette][data-theme=dark] body[data-everyday-view=home] .hero .day-symbol{position:absolute;inset:0 0 auto auto;width:40%;height:110px;opacity:1;pointer-events:none;mask-image:none;z-index:0}
+html[data-palette] body[data-everyday-view=home] .hero .ambient-art{width:100%;height:100%;margin:0;max-width:none}
+html[data-palette] body[data-everyday-view=home] .hero #day-progress{position:relative;z-index:2;isolation:isolate;display:grid;grid-template-columns: minmax(0,1fr) auto;grid-template-areas:"title count" "caption count";column-gap:10px;row-gap:2px;align-items:center;min-height:0;margin:15px 0 0;padding:11px 0 0 43px;border:0;border-top:1px solid #ffffff2e;border-radius:0;background:none;box-shadow:none;color:#fff;overflow:visible;animation:none;width:100%}
+body[data-everyday-view=home] .hero #day-progress::before,body[data-everyday-view=home] .hero #day-progress::after{display:none}
+body[data-everyday-view=home] .hero .day-progress-head{display:contents}
+body[data-everyday-view=home] .hero .day-progress-head strong{grid-area:title;display:block;font-size:14px;line-height:1.2;color:#fff;font-weight:700;white-space:normal}
+body[data-everyday-view=home] .hero .day-progress-head strong::after{display:none}
+body[data-everyday-view=home] .hero .day-ring{position:absolute;left:0;top:50%;transform:translateY(-35%);width:34px;height:34px;overflow:visible}
+body[data-everyday-view=home] .hero .ring-track{stroke:#ffffff43;stroke-width:2.5}
+body[data-everyday-view=home] .hero .ring-fill{stroke:#d6edb9;stroke-width:2.5}
+body[data-everyday-view=home] .hero .ring-check{stroke:#fff}
+body[data-everyday-view=home] .hero #day-progress[data-has-schedule=false] .day-ring[data-complete=true] .ring-check{opacity:1;visibility:visible}
+body[data-everyday-view=home] .hero #day-count{grid-area:count;align-self:center;white-space:nowrap;font-size:11px;font-weight:650;padding:7px 10px;border:1px solid #ffffff26;border-radius:999px;background:#ffffff20;color:#fff;line-height:1.2}
+html[data-palette] body[data-everyday-view=home] .hero #day-caption{grid-area:caption;min-width:0;max-width:none;width:auto;margin:0;color:#f1f5f0!important;font-size:11.5px;line-height:1.35;white-space:normal}
+body[data-everyday-view=home] .hero .day-track{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
+@media(max-width:700px){
+ html[data-palette] body[data-everyday-view=home] .hero{padding:13px 13px 12px;margin-top:9px;border-radius:20px}
+ html[data-palette] body[data-everyday-view=home] .hero h1{font-size:clamp(23px,6vw,30px);max-width:77%}
+ html[data-palette] body[data-everyday-view=home] .hero #living-greeting{font-size:clamp(10.5px,2.8vw,11.5px)}
+ html[data-palette] body[data-everyday-view=home] .hero .day-symbol,html[data-palette][data-theme=dark] body[data-everyday-view=home] .hero .day-symbol{width:29%;height:85px;inset:0 0 auto auto}
+ html[data-palette] body[data-everyday-view=home] .hero .ambient-art{width:255%;height:100%;margin-left:-155%}
+ html[data-palette] body[data-everyday-view=home] .hero #day-progress{padding:10px 0 0 34px;margin-top:12px;column-gap:7px}
+ body[data-everyday-view=home] .hero .day-ring{width:28px;height:28px}
+ body[data-everyday-view=home] .hero .day-progress-head strong{font-size:12px}
+ body[data-everyday-view=home] .hero #day-count{padding:6px 7px;font-size:10px}
+ html[data-palette] body[data-everyday-view=home] .hero #day-caption{font-size:10.5px}
+}
+@media(max-width:340px){body[data-everyday-view=home] .hero #day-count{white-space:normal;max-width:78px;text-align:center}}
+body[data-everyday-view=home] .hero[hidden],body[data-everyday-view=home] .hero #day-progress[hidden]{display:none!important}

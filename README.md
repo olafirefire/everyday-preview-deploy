@@ -1,2 +1,2 @@
-# Everyday v3.7.0 guest PWA preview
-Same iOS and Android installation support as v3.6.5. New offline passphrase-protected AES-256-GCM portable backups. Restore adds new records only; duplicates and conflicts are skipped. No account sync; backup excludes credentials, audit history and appearance preferences. Keep backup file and passphrase separately. Use synthetic records in this preview. Physical device backup and push delivery not verified.
+# Everyday v4.5.0 guest web app
+Offline-first local records, Mind Dump, Discover, spoken-time interpretation, plan removal, People, insights, conversational commands, fortnightly reminders, focus sessions and separate passphrase-protected notes. No account sync. Private Space encrypted export is separate from Vault; in-app private restore is not available. Native widgets and physical device push delivery are not verified. Keep backups and passphrases safe.

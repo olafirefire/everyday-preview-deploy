@@ -964,3 +964,38 @@ body[data-everyday-view=home] .hero .day-track{position:absolute!important;width
 }
 @media(max-width:340px){body[data-everyday-view=home] .hero #day-count{white-space:normal;max-width:78px;text-align:center}}
 body[data-everyday-view=home] .hero[hidden],body[data-everyday-view=home] .hero #day-progress[hidden]{display:none!important}
+
+/* v4.5.2 — the unified card follows Colour Studio in every daypart. */
+html[data-palette] body[data-everyday-view=home] .hero{
+ --hero-base:color-mix(in srgb,var(--ed-start) 84%,#15221d);
+ --hero-mid:color-mix(in srgb,var(--ed-accent) 82%,#17251f);
+ --hero-end:color-mix(in srgb,var(--ed-end) 90%,#17251f);
+ --hero-glow:color-mix(in srgb,var(--ed-light) 25%,transparent);
+ background:var(--hero-base);
+ background:radial-gradient(ellipse at 91% 12%,var(--hero-glow),transparent 47%),linear-gradient(145deg,var(--hero-base),var(--hero-mid) 60%,var(--hero-end));
+}
+html[data-palette] body[data-everyday-view=home] .hero[data-period=morning]{
+ --hero-base:color-mix(in srgb,var(--ed-start) 84%,#25261b);
+ --hero-mid:color-mix(in srgb,var(--ed-accent) 78%,#51442b);
+ --hero-end:color-mix(in srgb,var(--ed-end) 79%,#665130);
+ --hero-glow:color-mix(in srgb,#ffe4ac 25%,transparent);
+ background:var(--hero-base);
+ background:radial-gradient(ellipse at 91% 9%,var(--hero-glow),transparent 46%),linear-gradient(145deg,var(--hero-base),var(--hero-mid) 58%,var(--hero-end));
+}
+html[data-palette] body[data-everyday-view=home] .hero[data-period=afternoon]{
+ background:var(--hero-base);
+ background:radial-gradient(ellipse at 91% 8%,var(--hero-glow),transparent 49%),linear-gradient(140deg,var(--hero-base),var(--hero-mid) 63%,var(--hero-end));
+}
+html[data-palette] body[data-everyday-view=home] .hero[data-period=evening]{
+ --hero-base:color-mix(in srgb,var(--ed-start) 58%,#10151a);
+ --hero-mid:color-mix(in srgb,var(--ed-accent) 70%,#16191d);
+ --hero-end:color-mix(in srgb,var(--ed-end) 80%,#171d20);
+ --hero-glow:color-mix(in srgb,var(--ed-light) 18%,transparent);
+ background:var(--hero-base);
+ background:radial-gradient(ellipse at 88% 29%,var(--hero-glow),transparent 48%),linear-gradient(159deg,var(--hero-base),var(--hero-mid) 53%,var(--hero-end));
+}
+html[data-palette][data-gradient=solid] body[data-everyday-view=home] .hero{background:var(--hero-base)!important}
+html[data-palette][data-gradient=solid] body[data-everyday-view=home] .hero::after{display:none}
+html[data-palette] body[data-everyday-view=home] .hero .day-symbol,html[data-palette][data-theme=dark] body[data-everyday-view=home] .hero .day-symbol{background:transparent!important;border:0!important;box-shadow:none!important}
+body[data-everyday-view=home] .hero .ring-fill{stroke:var(--ed-light,#d6edb9)}
+body[data-everyday-view=home] .hero::after{background:radial-gradient(ellipse at 77% 116%,color-mix(in srgb,var(--ed-light) 18%,transparent),transparent 57%)}

@@ -64,7 +64,7 @@
 </aside>
 <main class="main" id="main">
   <div class="brand-mobile"><a href="#home" class="brand" aria-label="Everyday home"><span class="mark"><img src="./icon.svg" alt="" width="48" height="48"></span><span>everyday<span style="color:#9cb2a6">.</span></span></a><div class="privacy-pill"><i data-icon="shield"></i> On this device</div></div>
-  <header class="top"><span class="eyebrow" id="today-label">MONDAY, NOVEMBER 16</span><span class="topright"><span class="statusdot"></span><span id="connection">Ready offline</span> · v4.5.3</span></header>
+  <header class="top"><span class="eyebrow" id="today-label">MONDAY, NOVEMBER 16</span><span class="topright"><span class="statusdot"></span><span id="connection">Ready offline</span> · v4.5.5</span></header>
   <div class="hero"><h1>Good <em id="greeting-time">afternoon</em>.</h1><p id="living-greeting">Everything important, in one calm place.</p><span class="day-symbol" aria-hidden="true" id="day-symbol"><svg viewBox="0 0 600 210" class="ambient-art" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
 <defs>
 <radialGradient id="ed-atmosphere" cx=".73" cy=".52" r=".48"><stop stop-color="var(--ed-accent,#39786f)" stop-opacity=".30"/><stop offset=".52" stop-color="var(--ed-accent,#39786f)" stop-opacity=".10"/><stop offset="1" stop-color="var(--ed-accent,#39786f)" stop-opacity="0"/></radialGradient>
@@ -481,48 +481,59 @@ function openBatchReview(parts){
 const mindKinds=[['task','Task','none','other'],['note','Note / idea','notes','other'],['promise','Promise','promises','other'],['shopping','Shopping','shopping','other'],['bill','Payment','money','bill'],['refund','Refund','money','refund'],['delivery','Delivery','orders','delivery'],['event','Event reminder','none','other']];
 function mindSplit(source){
  const raw=String(source||'').trim();if(!raw||raw.length>12000)return [];
- // Keep URLs, structured invitations and decimal amounts intact; only split explicit boundaries.
+ // Structured invitations and URLs retain their original blocks.
  if(/https?:\/\/|\b(?:venue|rsvp|meeting id|passcode|hosted by)\s*:/i.test(raw))return raw.split(/\r?\n\s*\r?\n/).map(s=>s.trim()).filter(Boolean);
- return raw.split(/(?:\r?\n|;)+/).flatMap(s=>s.split(/(?<!\b[ap]\.m\.)(?<!\b(?:mr|dr)\.)(?<=[.!?])\s+|\s*\b(?:next thought|another thought|next item)\b[,:. ]*|\s+(?:and\s+also|then\s+also|also|and|then|,)(?:\s+)(?=(?:i (?:need to|have to|want to|must|promised|owe|have an? idea)|remind me to|remember to|remember that|note(?: to self)?|idea|call|phone|send|pay|buy|visit|meet|check|follow up|submit|collect|read|study|take|book|message)\b)/i)).map(s=>s.trim().replace(/^(?:[-*•]\s+|\d+[.)]\s+)/,'')).filter(Boolean).flatMap(s=>{const a=splitCapture(s);return a.length?a:[s]});
+ const intent='(?:i\\s+(?:need to|have to|want to|must|should|promised|said i would|have an? idea|have an? (?:appointment|meeting)|am expecting|am waiting for|need a reminder|owe|left|kept|put)|we\\s+(?:need to|have to|must|have a meeting)|remind me(?: to)?|remember (?:to|that)|don[’\']t forget to|note(?: to self)?|idea|(?:call|phone|send|email|text|pay|buy|visit|meet|check|follow up|submit|collect|read|study|take|book|message|renew|pick up|drop off|prepare|finish|attend|wash|clean|return|contact|schedule|order|write|pray|exercise|print)\\b)';
+ const marker=new RegExp('(?:\\s*,\\s*(?:and\\s+)?|\\s+(?:(?:and\\s+)?(?:also|then|next|after that)|and)\\s+)(?='+intent+'\\b)','gi');
+ const independent=new RegExp('\\s+(?=(?:i\\s+(?:need to|have to|must|should|promised|said i would|have an? idea|have an? (?:appointment|meeting)|am expecting|am waiting for)|remind me to|remember that|note to self)\\b)','gi');
+ const pieces=raw.split(/(?:\r?\n|;)+|(?<!\b[ap]\.m\.)(?<!\b(?:mr|mrs|dr|prof)\.)(?<=[.!?])\s+|\s*\b(?:next thought|another thought|next item|new thought)\b[,:. ]*/i);
+ const out=[];for(const chunk of pieces){let parts=chunk.split(marker).flatMap(x=>x.split(independent));for(let p of parts){p=p.trim().replace(/^(?:[-*•]\s+|\d+[.)]\s+|(?:and|also|then)\s+)/i,'').trim();if(p)out.push(p)}}
+ return out;
 }
 function mindKind(text){
- if(/^(?:(?:i have an? )?idea|note|remember that|journal)\b/i.test(text)||/\b(?:is kept|stored in|is located in)\b/i.test(text))return 'note';
- if(/\b(?:promised|promise|commitment)\b/i.test(text))return 'promise';
+ if(/^(?:(?:i have an? )?idea|note|remember that|journal)\b/i.test(text)||/\b(?:is kept|stored in|is located in|i (?:left|kept|put|stored) (?:my|the|our))\b/i.test(text))return 'note';
+ if(/\b(?:promised|promise|commitment|said i would)\b/i.test(text))return 'promise';
  if(/\b(?:refund|reimburse|money back)\b/i.test(text))return 'refund';
  if(/\b(?:delivery|parcel|shipment|package)\b/i.test(text))return 'delivery';
- if(/\b(?:pay|bill|subscription|rent|renew|electricity)\b/i.test(text))return 'bill';
- if(/\b(?:buy|shopping|groceries)\b/i.test(text))return 'shopping';
- if(eventLike(text)||/\bmeeting\b/i.test(text))return 'event';
+ if(/\b(?:pay|bill|subscription|rent|electricity|i owe)\b/i.test(text))return 'bill';
+ if(/\b(?:buy|shopping|groceries|pick up groceries)\b/i.test(text))return 'shopping';
+ if(eventLike(text)||/\b(?:meeting|appointment|interview|conference|wedding)\b/i.test(text))return 'event';
  return 'task';
 }
-function mindDraft(source){const k=mindKind(source),base=batchDraft(source),rel=relativeReminder(source),time=rel?.time||meetingTime(source),n=naturalRepeat(source),due=rel?.due||base.due||'';return {...base,kind:k,due:k==='note'?'':due,time:k==='note'||!due?'':(n?.time||time||''),repeat:k==='note'?'none':base.repeat,source,amount:shorthandMoney(source)||money(source)}}
-// Mind Dump speech: keep the transcript editable, never save automatically.
+function mindDraft(source){const k=mindKind(source),base=batchDraft(source),rel=relativeReminder(source),time=rel?.time||meetingTime(source),n=naturalRepeat(source),speech=spokenTimeInfo(source),due=rel?.due||base.due||'';return {...base,kind:k,due:k==='note'?'':due,time:k==='note'||!due?'':(n?.time||time||(speech?.ambiguous||base.batchWarning==='Confirm the time'?'':'09:00')),repeat:k==='note'?'none':base.repeat,source,amount:shorthandMoney(source)||money(source)}}
+
+// Mind Dump: explicitly started, bounded multi-segment speech session.
 let mindVoice=null;
-function endMindVoice(abort=true){const s=mindVoice;if(!s)return;mindVoice=null;try{if(abort)s.rec.abort();else s.rec.stop()}catch{}if(s.t.isConnected){s.t.readOnly=false;s.button.disabled=false;s.button.setAttribute('aria-pressed','false');s.button.innerHTML=icon('mic')+' Speak my mind';s.review.disabled=false}}
+function endMindVoice(){const s=mindVoice;if(!s)return;mindVoice=null;clearTimeout(s.restart);clearTimeout(s.deadline);clearTimeout(s.stopTimer);try{s.rec?.abort()}catch{}if(s.t.isConnected){s.t.readOnly=false;s.button.disabled=false;s.button.setAttribute('aria-pressed','false');s.button.innerHTML=icon('mic')+' Speak my mind';s.review.disabled=false}}
 function bindMindVoice(t,review){
  const button=document.getElementById('mind-mic'),status=document.getElementById('mind-voice-status'),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){button.disabled=true;status.textContent='Voice input is not supported here. Type or paste your thoughts.';return}
  button.onclick=()=>{
-  if(mindVoice){if(mindVoice.stopping)return;mindVoice.stopping=true;button.disabled=true;status.textContent='Finishing your transcript…';try{mindVoice.rec.stop()}catch{endMindVoice();button.disabled=false;status.textContent='Review your transcript.'}return}
+  if(mindVoice){mindVoice.stop();return}
   if(typeof voiceSession!=='undefined'&&voiceSession){try{voiceSession.abort()}catch{}voiceSession=null;voiceUI(false)}
-  let rec;try{rec=new SR()}catch{status.textContent='Microphone unavailable. You can type or paste.';return}
-  const s={rec,t,button,review,base:t.value,finals:new Map(),interim:'',stopping:false};mindVoice=s;rec.lang='en-NG';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+  const s={t,button,review,base:t.value,segments:[],finals:new Map(),interim:'',rec:null,stopping:false,restarts:0,emptyEnds:0,restart:null,deadline:null,stopTimer:null,uncertain:false};mindVoice=s;
   const live=()=>mindVoice===s&&t.isConnected;
-  const draw=()=>{const spoken=[...s.finals.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).concat(s.interim?[s.interim]:[]).join(' ').trim();const joined=s.base+(s.base&&spoken?'\n':'')+spoken;t.value=joined.slice(0,12000);if(joined.length>=12000&&!s.stopping){s.stopping=true;try{rec.stop()}catch{}status.textContent='Transcript limit reached. Review the text before continuing.'}};
-  const finish=(message)=>{if(!live())return;draw();mindVoice=null;t.readOnly=false;button.disabled=false;button.setAttribute('aria-pressed','false');button.innerHTML=icon('mic')+' Speak my mind';review.disabled=false;status.textContent=message+(s.interim?' Check the last words; speech recognition did not confirm them.':'')};
-  rec.onstart=()=>{if(live()&&!s.stopping)status.textContent='Listening… say everything on your mind. Tap Stop when finished.'};
-  rec.onresult=e=>{if(!live())return;s.interim='';for(let i=0;i<e.results.length;i++){const r=e.results[i],words=String(r[0]?.transcript||'').trim();if(r.isFinal){if(words)s.finals.set(i,words)}else if(words)s.interim+=(s.interim?' ':'')+words}draw()};
-  rec.onerror=e=>finish(e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone permission denied. Your text is retained.':e.error==='network'?'Speech service unavailable. Your text is retained; type or try again online.':'Listening stopped. Your text is retained.');
-  rec.onend=()=>finish('Listening finished. Continue speaking or organize your thoughts.');
-  t.readOnly=true;review.disabled=true;button.setAttribute('aria-pressed','true');button.innerHTML=icon('mic')+' Stop listening';status.textContent='Starting microphone…';try{rec.start()}catch{finish('Could not start the microphone. You can type or paste.')}
+  const words=()=>[...s.finals.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).concat(s.interim?[s.interim]:[]).join(' ').trim();
+  const draw=()=>{const spoken=s.segments.concat(words()).filter(Boolean).join(' ');const joined=s.base+(s.base&&spoken?'\n':'')+spoken;t.value=joined.slice(0,12000);t.scrollTop=t.scrollHeight;return joined.length>=12000};
+  const finish=message=>{if(!live())return;draw();mindVoice=null;clearTimeout(s.restart);clearTimeout(s.deadline);clearTimeout(s.stopTimer);try{s.rec?.abort()}catch{}t.readOnly=false;button.disabled=false;button.setAttribute('aria-pressed','false');button.innerHTML=icon('mic')+' Speak my mind';review.disabled=false;status.textContent=message+(s.interim||s.uncertain?' Some words were not confirmed; check your transcript.':'')};
+  s.stop=()=>{if(!live()||s.stopping)return;s.stopping=true;clearTimeout(s.restart);button.disabled=true;status.textContent='Finishing your transcript…';if(!s.rec){finish('Review or organize your thoughts.');return}s.stopTimer=setTimeout(()=>finish('Review or organize your thoughts.'),2000);try{s.rec.stop()}catch{finish('Review or organize your thoughts.')}};
+  function launch(){if(!live()||s.stopping)return;let rec;try{rec=new SR()}catch{finish('Microphone unavailable. Your text is retained.');return}s.rec=rec;s.finals=new Map();s.interim='';rec.lang='en-NG';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+   const current=()=>live()&&s.rec===rec;
+   rec.onstart=()=>{if(current()&&!s.stopping)status.textContent='Listening… take your time. Tap Stop when finished.'};
+   rec.onresult=e=>{if(!current())return;s.interim='';for(let i=0;i<e.results.length;i++){const r=e.results[i],w=String(r[0]?.transcript||'').trim();if(r.isFinal){if(w)s.finals.set(i,w)}else if(w)s.interim+=(s.interim?' ':'')+w}if(draw())s.stop()};
+   rec.onerror=e=>{if(!current())return;if(e.error==='no-speech'&&!s.stopping){status.textContent='Still listening…';return}finish(e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone permission denied. Your text is retained.':e.error==='network'?'Speech service unavailable. Your text is retained; type or retry online.':'Listening stopped. Your text is retained.')};
+   rec.onend=()=>{if(!current())return;if(s.stopping){finish('Review or organize your thoughts.');return}const part=words();if(part){s.segments.push(part);s.emptyEnds=0}else s.emptyEnds++;if(s.interim)s.uncertain=true;s.finals.clear();s.interim='';s.rec=null;draw();if(++s.restarts>20||s.emptyEnds>=3){finish('Listening paused. Tap Speak my mind to continue.');return}status.textContent='Still listening…';s.restart=setTimeout(launch,350)};
+   try{rec.start()}catch{finish('Could not start the microphone. Your text is retained.')}
+  }
+  t.readOnly=true;review.disabled=true;button.setAttribute('aria-pressed','true');button.innerHTML=icon('mic')+' Stop listening';status.textContent='Starting microphone…';s.deadline=setTimeout(s.stop,5*60000);launch();
  };
 }
-window.addEventListener('pagehide',()=>endMindVoice());document.addEventListener('visibilitychange',()=>{if(document.hidden&&mindVoice){const status=document.getElementById('mind-voice-status');endMindVoice();if(status)status.textContent='Listening stopped when you left. Your transcript is retained.'}});
+window.addEventListener('pagehide',endMindVoice);document.addEventListener('visibilitychange',()=>{if(document.hidden&&mindVoice){const status=document.getElementById('mind-voice-status');endMindVoice();if(status)status.textContent='Listening stopped when you left. Your transcript is retained.'}});
 
 let mindSaving=false;
 function openMindDump(source=''){
  if(mindSaving)return;
- openModal('<div class="dialog-head"><div><span class="batch-kicker">'+icon('sparkles')+' MIND DUMP</span><h2 id="mind-heading">Clear your mind.</h2></div><button class="icon-btn" data-close aria-label="Close">'+icon('close')+'</button></div><p class="sub">Speak or write everything on your mind. Everyday will suggest separate thoughts for your review. Nothing is saved automatically.</p><div class="mind-voice-bar"><button class="mind-mic secondary" type="button" id="mind-mic" aria-pressed="false">'+icon('mic')+' Speak my mind</button><small id="mind-voice-status" role="status" aria-live="polite">Speak naturally, or say “next thought” to separate ideas.</small></div><label for="mind-text">Everything on your mind</label><textarea id="mind-text" maxlength="12000" rows="7" placeholder="Call Mum tomorrow\nPay internet bill ₦5,000 on Friday\nIdea: start a reading club\nI promised to send the report">'+html(source)+'</textarea><p class="sub">Typing and organizing work offline. Voice depends on your browser’s speech service. Up to 30 thoughts per review.</p><div class="dialog-footer"><button class="secondary" data-close>Cancel</button><button class="primary" id="mind-review">Organize thoughts</button></div>');
+ openModal('<div class="dialog-head"><div><span class="batch-kicker">'+icon('sparkles')+' MIND DUMP</span><h2 id="mind-heading">Clear your mind.</h2></div><button class="icon-btn" data-close aria-label="Close">'+icon('close')+'</button></div><p class="sub">Speak or write everything on your mind. Everyday will suggest separate thoughts for your review. Nothing is saved automatically.</p><div class="mind-voice-bar"><button class="mind-mic secondary" type="button" id="mind-mic" aria-pressed="false">'+icon('mic')+' Speak my mind</button><small id="mind-voice-status" role="status" aria-live="polite">Speak naturally. Pause between ideas, or say “next thought”.</small></div><label for="mind-text">Everything on your mind</label><textarea id="mind-text" maxlength="12000" rows="7" placeholder="Call Mum tomorrow\nPay internet bill ₦5,000 on Friday\nIdea: start a reading club\nI promised to send the report">'+html(source)+'</textarea><p class="sub">Listening can continue through short pauses (up to 5 minutes per session). Voice depends on your browser’s speech service; organizing works offline.</p><div class="dialog-footer"><button class="secondary" data-close>Cancel</button><button class="primary" id="mind-review">Organize thoughts</button></div>');
  const t=document.getElementById('mind-text'),b=document.getElementById('mind-review');bindMindVoice(t,b);b.onclick=()=>{const raw=t.value.trim(),parts=mindSplit(raw);if(!parts.length||parts.length>30||parts.some(p=>p.length>2500)){toast('Use 1–30 thoughts, each up to 2,500 characters.');return}openMindReview(parts.map(mindDraft),raw)};
 }
 function openMindReview(drafts,raw){

@@ -1001,3 +1001,27 @@ body[data-everyday-view=home] .hero .ring-fill{stroke:var(--ed-light,#d6edb9)}
 body[data-everyday-view=home] .hero::after{background:radial-gradient(ellipse at 77% 116%,color-mix(in srgb,var(--ed-light) 18%,transparent),transparent 57%)}
 
 .mind-voice-bar{display:flex;align-items:center;gap:10px;margin:10px 0 14px}.mind-mic{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;white-space:nowrap}.mind-mic[aria-pressed=true]{background:var(--ed-start,#39786f);color:#fff;border-color:var(--ed-start,#39786f)}#mind-voice-status{font-size:11px;line-height:1.4;color:var(--muted);flex:1}
+/* Refined capture header and Discover: generous separation, one compact control row. */
+html[data-palette] body[data-everyday-view=home] #capture .capture-heading{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin:0 0 10px;min-width:0}
+html[data-palette] body[data-everyday-view=home] #capture .capture-heading:has(#discover-restore:not([hidden])){grid-template-columns:auto minmax(0,1fr) auto auto}
+body[data-everyday-view=home] #capture .capture-heading h2{margin:0;min-width:0;line-height:1.2;overflow-wrap:normal;font-size:clamp(17px,2.2vw,25px)}
+#capture #mind-dump{margin:0;min-height:44px;align-self:center;padding:8px 11px;gap:5px;border-radius:12px}
+#capture #discover-restore{margin:0;align-self:center}
+html[data-palette] #capture .discover-tip.welcome-note{display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-areas:"icon copy" "controls controls";gap:6px 10px;align-items:start;margin:12px 0 0;padding:11px 12px 5px;background:color-mix(in srgb,var(--ed-soft) 65%,var(--paper,#fff));border:1px solid color-mix(in srgb,var(--ed-accent) 16%,transparent);border-radius:15px;color:var(--ed-text);min-width:0}
+#capture .discover-tip .discover-icon{grid-area:icon;width:32px;height:32px;border-radius:10px;background:var(--ed-soft);align-self:start}
+#capture .discover-tip>div:not(.discover-controls){grid-area:copy;align-self:center;min-width:0}
+#capture .discover-tip strong{font-size:13px;line-height:1.3;letter-spacing:-.1px}
+#capture .discover-tip small{font-size:11px;line-height:1.4;color:var(--ed-text);opacity:.82;margin-top:3px;overflow-wrap:anywhere}
+#capture .discover-tip .discover-controls{grid-area:controls;display:flex;align-items:center;gap:3px;min-width:0;width:100%;border-top:1px solid color-mix(in srgb,var(--ed-accent) 15%,transparent);padding-top:3px}
+#capture .discover-tip #welcome-try{order:0;min-height:44px;padding:6px 12px;background:none;color:var(--ed-text);border:0;border-radius:10px;font-weight:750;font-size:12px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#capture .discover-tip #welcome-try::after{content:"→";font-size:14px}
+#capture .discover-tip #discover-position{order:1;margin:0 2px 0 auto;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:10px}
+#capture .discover-tip #discover-next{order:2}
+#capture .discover-tip #welcome-dismiss{order:3}
+#capture .discover-tip :is(#discover-next,#welcome-dismiss){display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border-radius:10px;color:var(--ed-text);background:none}
+#capture .discover-tip button:hover{background:var(--ed-soft)}
+html[data-palette][data-theme=dark] #capture .discover-tip.welcome-note{background:var(--ed-surface);border-color:#ffffff25;color:var(--ed-light)}
+html[data-palette][data-theme=dark] #capture .discover-tip :is(small,#welcome-try,#discover-next,#welcome-dismiss){color:var(--ed-light)}
+#capture .discover-tip[hidden]{display:none!important}
+@media(max-width:700px){html[data-palette] body[data-everyday-view=home] #capture .capture-heading{gap:6px;margin-bottom:9px}body[data-everyday-view=home] #capture .capture-heading h2{font-size:clamp(16px,4.5vw,19px)}#capture #mind-dump{padding:6px 9px;font-size:11px;gap:4px}#capture .capture-heading:has(#discover-restore:not([hidden])) #mind-dump{padding-inline:7px}}
+@media(max-width:360px){html[data-palette] body[data-everyday-view=home] #capture .capture-heading:has(#discover-restore:not([hidden])){grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"spark title restore" ". dump dump"}#capture .capture-heading:has(#discover-restore:not([hidden])) .capture-spark{grid-area:spark}#capture .capture-heading:has(#discover-restore:not([hidden])) h2{grid-area:title}#capture .capture-heading:has(#discover-restore:not([hidden])) #discover-restore{grid-area:restore}#capture .capture-heading:has(#discover-restore:not([hidden])) #mind-dump{grid-area:dump;justify-self:end}}

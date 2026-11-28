@@ -999,3 +999,5 @@ html[data-palette][data-gradient=solid] body[data-everyday-view=home] .hero::aft
 html[data-palette] body[data-everyday-view=home] .hero .day-symbol,html[data-palette][data-theme=dark] body[data-everyday-view=home] .hero .day-symbol{background:transparent!important;border:0!important;box-shadow:none!important}
 body[data-everyday-view=home] .hero .ring-fill{stroke:var(--ed-light,#d6edb9)}
 body[data-everyday-view=home] .hero::after{background:radial-gradient(ellipse at 77% 116%,color-mix(in srgb,var(--ed-light) 18%,transparent),transparent 57%)}
+
+.mind-voice-bar{display:flex;align-items:center;gap:10px;margin:10px 0 14px}.mind-mic{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;white-space:nowrap}.mind-mic[aria-pressed=true]{background:var(--ed-start,#39786f);color:#fff;border-color:var(--ed-start,#39786f)}#mind-voice-status{font-size:11px;line-height:1.4;color:var(--muted);flex:1}

@@ -1165,3 +1165,29 @@ html[data-palette="lagoon"]{--ed-start:#205a68;--ed-accent:#2d7884;--ed-end:#459
 @media(max-width:360px){.mind-voice-bar #mind-voice-status{flex-basis:100%}}
 
 #personal-ask-link{margin:0 0 10px;min-height:44px;width:100%}#personal-ask-link[hidden]{display:none!important}
+
+/* Single accessible floating action menu, never clipped by its card. */
+.ed-single-menu .item-more>.item-more-menu{display:none!important}
+.ed-single-menu .item-more>summary{display:grid;place-items:center;min-width:44px;width:44px;height:44px;min-height:44px;padding:0;gap:0;border-radius:12px}
+.ed-single-menu .item-more>summary span{display:none!important}
+.ed-single-menu .item-more>summary svg{display:block;width:20px;height:20px}
+.ed-single-menu .ed-floating-menu{position:fixed;inset:auto;z-index:9998;display:grid;gap:2px;min-width:0;box-sizing:border-box;padding:7px;border:1px solid var(--line);border-radius:16px;background:var(--paper,#fff);box-shadow:0 14px 44px #15241f36;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
+.ed-floating-menu button{min-height:44px;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:9px 11px;line-height:1.3;background:transparent;color:var(--ink);gap:11px}
+.ed-floating-menu button svg{width:19px;height:19px;flex:0 0 19px;display:block}
+.ed-floating-menu button:is(:hover,:focus-visible){background:var(--ed-soft)}
+.ed-floating-menu button.item-remove{color:#b64b48}
+html[data-theme=dark] .ed-floating-menu{background:var(--ed-surface);border-color:#ffffff26}
+html[data-theme=dark] .ed-floating-menu button{background:transparent;color:#e8f1eb}
+html[data-theme=dark] .ed-floating-menu button:is(:hover,:focus-visible){background:var(--ed-dark)}
+html[data-theme=dark] .ed-floating-menu button.item-remove{color:#ffada8}
+/* Focus controls retain native selection semantics but use the app's style. */
+.dialog #focus-task,.dialog #focus-length{display:block;width:100%;min-height:46px;margin:5px 0 13px;padding:10px 36px 10px 12px;appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--paper,#fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f766c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center/18px no-repeat;font:inherit;font-size:14px;text-overflow:ellipsis}
+.dialog #focus-task:disabled,.dialog #focus-length:disabled{opacity:.65}
+.dialog .focus-clock{padding:18px 10px;margin:8px 0 12px;border-radius:20px;background:color-mix(in srgb,var(--ed-soft) 44%,var(--paper,#fff));font-size:clamp(42px,11vw,64px);line-height:1.15}
+html[data-theme=dark] .dialog :is(#focus-task,#focus-length){background-color:var(--ed-dark);color:var(--ed-light)}
+html[data-theme=dark] .dialog .focus-clock{background:var(--ed-dark);color:var(--ed-light)}
+/* No filled rectangular art surface: only translucent shapes, with feathered edges. */
+html[data-palette] body[data-everyday-view=home] .hero .day-symbol,html[data-palette][data-theme=dark] body[data-everyday-view=home] .hero .day-symbol{background:transparent!important;box-shadow:none!important;outline:none!important;border:0!important;overflow:visible;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 91%,transparent);mask-repeat:no-repeat;opacity:1}
+html[data-palette] body[data-everyday-view=home] .hero .ambient-art{width:100%;height:100%;margin:0;overflow:visible;filter:none;background:transparent}
+.hero .ambient-wave{opacity:.72}
+@media(max-width:700px){html[data-palette] body[data-everyday-view=home] .hero .day-symbol,html[data-palette][data-theme=dark] body[data-everyday-view=home] .hero .day-symbol{width:35%;height:83px;inset:0 0 auto auto}}

@@ -1222,3 +1222,21 @@ html[data-palette][data-home-layout=minimal] body[data-everyday-view=home] #capt
 
 html[data-home-layout=expanded] #compact-upcoming{display:none!important}
 #compact-briefing>i{display:grid;place-items:center;width:18px;height:18px;line-height:0}#compact-briefing>i svg{width:18px;height:18px;display:block}
+
+/* One header for each expandable section. */
+#compact-briefing[hidden]{display:none!important}
+html[data-home-layout=minimal] body[data-everyday-view=home] .home-summary .daily-briefing summary{min-height:48px;padding:10px 12px}
+html[data-home-layout=minimal] body[data-everyday-view=home] .home-summary .daily-briefing:not([open]){background:var(--paper,#fff);box-shadow:none;border:1px solid var(--line)}
+html[data-home-layout=minimal] body[data-everyday-view=home] #in-motion-section .subsection{margin-top:14px;gap:8px;align-items:center}
+html[data-home-layout=minimal] body[data-everyday-view=home] #in-motion-section .subsection h2{display:none}
+html[data-home-layout=minimal] body[data-everyday-view=home] #compact-upcoming{margin:0;padding:5px 0;font-size:14px;font-weight:750;gap:8px}
+html[data-home-layout=minimal] body[data-everyday-view=home] #view-all-btn{min-height:44px;color:var(--ed-text);font-size:11px}
+html[data-home-layout=minimal] body[data-everyday-view=home] #alert-strip:not([hidden]){background:transparent;border:1px solid var(--line);border-radius:13px;padding:8px 11px;margin-top:10px;gap:8px;box-shadow:none}
+html[data-home-layout=minimal] #alert-strip .alert-icon{width:30px;height:30px;min-width:30px;background:var(--ed-soft);color:var(--ed-text);border-radius:9px}
+html[data-home-layout=minimal] #alert-strip .alert-message{min-width:0;flex:1}
+html[data-home-layout=minimal] #alert-status{font-size:12px;color:var(--ed-text)}
+html[data-home-layout=minimal] #alert-description{font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+html[data-home-layout=minimal] #alert-settings{min-height:44px;padding:6px 10px;font-size:11px;white-space:nowrap}
+html[data-home-layout=minimal][data-theme=dark] :is(#alert-status,#view-all-btn,#alert-strip .alert-icon){color:var(--ed-light)}
+html[data-home-layout=minimal][data-theme=dark] #alert-strip .alert-icon{background:var(--ed-dark)}
+html[data-home-layout=minimal][data-theme=dark] body[data-everyday-view=home] .home-summary .daily-briefing:not([open]){background:var(--ed-surface)}

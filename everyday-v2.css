@@ -1191,3 +1191,34 @@ html[data-palette] body[data-everyday-view=home] .hero .day-symbol,html[data-pal
 html[data-palette] body[data-everyday-view=home] .hero .ambient-art{width:100%;height:100%;margin:0;overflow:visible;filter:none;background:transparent}
 .hero .ambient-wave{opacity:.72}
 @media(max-width:700px){html[data-palette] body[data-everyday-view=home] .hero .day-symbol,html[data-palette][data-theme=dark] body[data-everyday-view=home] .hero .day-symbol{width:35%;height:83px;inset:0 0 auto auto}}
+
+/* Calm is the default; Expanded retains the original presentation. */
+#compact-capture-options,#compact-briefing,#compact-upcoming{display:none}
+html[data-home-layout=minimal] body[data-everyday-view=home] #compact-capture-options{display:flex;gap:8px;align-items:center;margin-top:5px;flex-wrap:wrap}
+html[data-home-layout=minimal] #capture[data-schedule-open=false] #capture-schedule{display:none}
+html[data-home-layout=minimal] #capture[data-tip-open=false] #welcome-note,html[data-home-layout=minimal] #capture .example-strip,html[data-home-layout=minimal] #capture #discover-restore{display:none!important}
+html[data-home-layout=minimal] #capture .capture-heading:has(#discover-restore:not([hidden])){grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:none}
+html[data-home-layout=minimal] #capture .capture-heading>*{grid-area:auto!important}
+#compact-capture-options button,#compact-upcoming{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:5px 9px;border:0;border-radius:10px;background:transparent;color:var(--ed-text);font:inherit;font-size:12px;font-weight:650}
+#compact-capture-options button svg,#compact-upcoming svg{width:16px;height:16px;display:block;flex-shrink:0}
+#compact-capture-options button[aria-expanded=true]{background:var(--ed-soft)}
+#compact-capture-options button[hidden]{display:none!important}
+html[data-home-layout=minimal] body[data-everyday-view=home] .home-secondary{gap:8px}
+html[data-home-layout=minimal] body[data-everyday-view=home] .home-secondary #life-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-home-layout=minimal] body[data-everyday-view=home] .home-secondary #life-shortcuts[hidden]{display:none!important}
+html[data-home-layout=minimal] body[data-everyday-view=home] .home-secondary #life-shortcuts button{min-height:48px;padding:8px 10px;gap:7px}
+html[data-home-layout=minimal] .life-shortcuts small{display:none}
+html[data-home-layout=minimal] body[data-everyday-view=home] #compact-briefing:not([hidden]){display:flex;align-items:center;gap:9px;min-height:48px;padding:9px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper,#fff);color:var(--ink);font:inherit;font-weight:650;font-size:13px;width:100%;text-align:left}
+#compact-briefing .ed-icon:last-child{margin-left:auto}
+#compact-briefing[aria-expanded=true] .ed-icon:last-child{transform:rotate(180deg)}
+html[data-home-layout=minimal] body[data-everyday-view=home] #compact-upcoming{display:inline-flex;margin:3px 0 7px}
+html[data-home-layout=minimal] body[data-everyday-view=home] #in-motion-section[data-upcoming-open=false] #in-motion{display:none}
+html[data-home-layout=minimal] #compact-upcoming[aria-expanded=true] svg{transform:rotate(180deg)}
+html[data-theme=dark] #compact-capture-options button,html[data-theme=dark] #compact-upcoming{color:var(--ed-light)}
+html[data-theme=dark] #compact-capture-options button[aria-expanded=true],html[data-theme=dark] body[data-everyday-view=home] #compact-briefing:not([hidden]){background:var(--ed-dark);color:var(--ed-light)}
+@media(max-width:700px){html[data-home-layout=minimal] body[data-everyday-view=home] #capture .smart-actions{margin-top:9px}html[data-home-layout=minimal] body[data-everyday-view=home] #capture textarea{min-height:72px}html[data-home-layout=minimal] body[data-everyday-view=home] #compact-capture-options{margin-top:2px}}
+
+html[data-palette][data-home-layout=minimal] body[data-everyday-view=home] #capture .capture-heading:has(#discover-restore:not([hidden])){grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:none}
+
+html[data-home-layout=expanded] #compact-upcoming{display:none!important}
+#compact-briefing>i{display:grid;place-items:center;width:18px;height:18px;line-height:0}#compact-briefing>i svg{width:18px;height:18px;display:block}

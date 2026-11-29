@@ -1025,3 +1025,45 @@ html[data-palette][data-theme=dark] #capture .discover-tip :is(small,#welcome-tr
 #capture .discover-tip[hidden]{display:none!important}
 @media(max-width:700px){html[data-palette] body[data-everyday-view=home] #capture .capture-heading{gap:6px;margin-bottom:9px}body[data-everyday-view=home] #capture .capture-heading h2{font-size:clamp(16px,4.5vw,19px)}#capture #mind-dump{padding:6px 9px;font-size:11px;gap:4px}#capture .capture-heading:has(#discover-restore:not([hidden])) #mind-dump{padding-inline:7px}}
 @media(max-width:360px){html[data-palette] body[data-everyday-view=home] #capture .capture-heading:has(#discover-restore:not([hidden])){grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"spark title restore" ". dump dump"}#capture .capture-heading:has(#discover-restore:not([hidden])) .capture-spark{grid-area:spark}#capture .capture-heading:has(#discover-restore:not([hidden])) h2{grid-area:title}#capture .capture-heading:has(#discover-restore:not([hidden])) #discover-restore{grid-area:restore}#capture .capture-heading:has(#discover-restore:not([hidden])) #mind-dump{grid-area:dump;justify-self:end}}
+
+/* Everyday experience: compact, calm and consistent surfaces. */
+#life-panel,#ask-panel{min-width:0}
+#life-panel .life-intro,#ask-panel .life-intro{margin:12px 0 18px}
+.life-topline{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.life-home-back{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:5px 11px;border:1px solid var(--line);border-radius:12px;background:var(--ed-soft);color:var(--ed-text);font:inherit;font-size:12px;font-weight:700}
+.life-home-back svg{width:16px;height:16px;transform:rotate(180deg)}
+.life-section-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:17px 0 9px;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+#life-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+#life-tools-grid .discover-entry{margin:0;min-height:84px;padding:11px;gap:9px;border-radius:16px;align-items:center;background:var(--paper,#fff)}
+#life-tools-grid .discover-entry>span:nth-child(2){gap:3px}
+#life-tools-grid .discover-entry strong{font-size:13px;line-height:1.25}
+#life-tools-grid .discover-entry small{font-size:11px;line-height:1.35}
+#life-tools-grid .discover-entry>span:last-child{font-size:18px;color:var(--ed-text);flex-shrink:0}
+#life-tools-grid .discover-feature-icon{width:36px;height:36px;flex-basis:36px}
+#life-panel .life-card{min-height:120px;padding:12px;gap:6px}
+#life-panel .life-card strong{font-size:15px;line-height:1.3}
+#life-panel .life-card small{line-height:1.4}
+#life-panel .life-card .life-icon{width:38px;height:38px}
+#life-panel .life-card .life-count{background:color-mix(in srgb,var(--group-color) 10%,transparent);padding:4px 7px;border-radius:999px}
+#ask-panel .ask-form{padding:9px;border-radius:18px;box-shadow:0 5px 22px -18px var(--ed-start)}
+#ask-panel .ask-examples{gap:7px}
+#ask-panel .ask-examples button{background:var(--ed-soft);color:var(--ed-text);border-color:transparent}
+#ask-panel .ask-empty{padding:18px;border:1px dashed var(--line);border-radius:18px;margin:18px 0;display:flex;gap:12px;align-items:center;color:var(--muted)}
+.ask-empty .discover-feature-icon{flex-shrink:0}
+.ask-empty strong{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}
+.ask-empty small{font-size:12px;line-height:1.5;display:block}
+html[data-palette] .dialog{border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 80px #101b1933}
+html[data-palette] .dialog .dialog-head{align-items:flex-start;gap:10px;margin-bottom:14px}
+html[data-palette] .dialog .dialog-head h2{font-size:clamp(22px,5vw,28px);line-height:1.16;letter-spacing:-.6px}
+html[data-palette] .dialog .dialog-head .icon-btn{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;border-radius:14px;background:var(--ed-soft);color:var(--ed-text);border:0}
+html[data-palette] .dialog .dialog-footer{gap:10px;padding-top:12px;border-top:1px solid var(--line);margin-top:14px}
+html[data-palette] .dialog .dialog-footer button{min-height:44px;border-radius:13px}
+html[data-palette] .dialog :is(input,textarea,select):focus-visible{outline:2px solid var(--ed-accent);outline-offset:2px}
+html[data-palette] :is(button,summary):focus-visible{outline:2px solid var(--ed-accent);outline-offset:3px}
+html[data-theme=dark] #life-tools-grid .discover-entry{background:var(--ed-surface);border-color:#ffffff25}
+html[data-theme=dark] :is(.life-home-back,#ask-panel .ask-examples button,.dialog .dialog-head .icon-btn){background:var(--ed-dark);color:var(--ed-light)}
+html[data-theme=dark] #life-tools-grid .discover-entry>span:last-child{color:var(--ed-light)}
+#life-panel [hidden],#ask-panel [hidden]{display:none!important}
+@media(min-width:1050px){#life-panel .life-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#life-tools-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){#life-tools-grid .discover-entry{min-height:100px;align-items:flex-start;flex-wrap:wrap;padding:10px;gap:6px}#life-tools-grid .discover-entry .discover-feature-icon{width:30px;height:30px;flex-basis:30px}#life-tools-grid .discover-entry>span:nth-child(2){flex:1 1 100%;order:2}#life-tools-grid .discover-entry>span:last-child{margin-left:auto;align-self:center}#life-panel .life-card{min-height:116px;padding:11px}#life-panel .life-card strong{font-size:14px}html[data-palette] .dialog{border-radius:22px 22px 16px 16px}}
+@media(prefers-reduced-motion:reduce){.dialog,.dialog-backdrop{animation:none!important}}

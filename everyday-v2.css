@@ -1099,3 +1099,41 @@ html[data-theme=dark] :is(.brief-chevron,.me-chevron){color:var(--ed-light)}
 #ask-form button svg{display:block}
 @media(max-width:700px){#capture .capture-repeat .repeat-control{max-width:145px}#save-btn{gap:6px}#save-btn>i,#save-btn>i>svg{width:17px;height:17px}}
 @media(forced-colors:active){.repeat-control>.ed-icon{color:ButtonText}#capture .discover-tip #welcome-try::after{forced-color-adjust:none;background:ButtonText}}
+
+/* Settings and shared row rhythm: explicit title/subtitle separation. */
+#me-panel button.me-action,.dialog button.me-action{display:flex;align-items:center;gap:12px;text-align:left;min-width:0;min-height:60px;padding:13px 15px}
+#me-panel button.me-action>i,.dialog button.me-action>i,#me-panel button.me-action>svg,.dialog button.me-action>svg{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;line-height:0}
+#me-panel button.me-action>i>svg,.dialog button.me-action>i>svg{display:block;width:20px;height:20px}
+#me-panel button.me-action>span:not(.me-chevron),.dialog button.me-action>span:not(.me-chevron){display:grid;gap:4px;flex:1;min-width:0}
+#me-panel button.me-action :is(strong,small),.dialog button.me-action :is(strong,small),.identity-card .identity-text :is(strong,small){display:block;margin:0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+#me-panel button.me-action strong,.dialog button.me-action strong{font-size:14px;font-weight:700}
+#me-panel button.me-action small,.dialog button.me-action small,.identity-card .identity-text small{font-size:12px;font-weight:400;color:var(--muted)}
+#me-panel .me-chevron,.dialog .me-chevron{flex:0 0 20px;width:20px;height:20px;margin-left:auto}
+#me-panel .identity-card{align-items:center;min-width:0}
+#me-panel .theme-setting:not(.palette-studio){display:flex;align-items:center;gap:10px;min-width:0}
+#me-panel .theme-setting:not(.palette-studio)>i{flex-shrink:0;display:grid;place-items:center;line-height:0}
+#me-panel .theme-setting label{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+#me-panel .theme-setting select{flex-shrink:0;max-width:48%}
+#me-panel .palette-studio{min-width:0}
+#me-panel .palette-studio-head{flex-wrap:wrap}
+#me-panel .me-detail{line-height:1.55;overflow-wrap:anywhere}
+.life-card,.life-tools-grid,.discover-entry,.discover-feature,.life-detail-title>div,.ask-summary,.ask-empty>div,.item-body,.item-top{min-width:0}
+:is(.life-card,.discover-entry,.discover-feature,.life-detail-title,.ask-summary,.ask-empty) :is(strong,small,h2){overflow-wrap:anywhere;white-space:normal}
+.v2-item .item-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.v2-item .item-title{min-width:0;flex:1 1 130px}
+.v2-item .amount{flex:0 0 auto;max-width:100%;overflow-wrap:anywhere}
+.v2-item .source{overflow-wrap:anywhere}
+.v2-item .meta{display:flex;flex-wrap:wrap;gap:5px 8px}
+.v2-item .meta .mini{display:inline-flex;align-items:center;gap:4px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.v2-item .meta .mini svg{display:block;flex-shrink:0}
+.insight-row>span,.past-remove-row>span{min-width:0;flex:1;overflow-wrap:anywhere}
+.insight-row>button{flex-shrink:0}
+.person-group summary strong{min-width:0;overflow-wrap:anywhere}
+.person-group summary small{flex-shrink:0}
+.dialog .dialog-head>div{min-width:0;overflow-wrap:anywhere}
+.dialog .dialog-head h2{overflow-wrap:anywhere}
+.dialog .dialog-footer{flex-wrap:wrap}
+.dialog .dialog-footer button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea){max-width:100%;min-width:0}
+html[data-theme=dark] :is(#me-panel,.dialog) button.me-action small,html[data-theme=dark] #me-panel .identity-text small{color:var(--muted)}
+@media(max-width:700px){#me-panel button.me-action,.dialog button.me-action{padding:12px;gap:10px}#me-panel .theme-setting:not(.palette-studio){padding:12px;gap:8px}}

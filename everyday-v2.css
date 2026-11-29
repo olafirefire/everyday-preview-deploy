@@ -1067,3 +1067,35 @@ html[data-theme=dark] #life-tools-grid .discover-entry>span:last-child{color:var
 @media(min-width:1050px){#life-panel .life-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#life-tools-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){#life-tools-grid .discover-entry{min-height:100px;align-items:flex-start;flex-wrap:wrap;padding:10px;gap:6px}#life-tools-grid .discover-entry .discover-feature-icon{width:30px;height:30px;flex-basis:30px}#life-tools-grid .discover-entry>span:nth-child(2){flex:1 1 100%;order:2}#life-tools-grid .discover-entry>span:last-child{margin-left:auto;align-self:center}#life-panel .life-card{min-height:116px;padding:11px}#life-panel .life-card strong{font-size:14px}html[data-palette] .dialog{border-radius:22px 22px 16px 16px}}
 @media(prefers-reduced-motion:reduce){.dialog,.dialog-backdrop{animation:none!important}}
+
+/* Consistent vector navigation icons and optical centering. */
+.ed-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:18px;height:18px;line-height:0;font-style:normal;vertical-align:middle}
+.ed-icon svg,.ed-nav-icon{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#save-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.2}
+#save-btn>i{display:inline-grid;place-items:center;flex-shrink:0;width:19px;height:19px;line-height:0;margin:0}
+#save-btn>i>svg{display:block;width:19px;height:19px;margin:0;transform:none;stroke-width:1.8}
+#capture .capture-repeat .repeat-control{position:relative;display:flex;align-items:center;flex:1;max-width:175px;min-width:0}
+html[data-palette] body[data-everyday-view=home] #capture-repeat{appearance:none;-webkit-appearance:none;width:100%;max-width:none;padding:9px 38px 9px 12px;line-height:1.3}
+.repeat-control>.ed-icon{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--ed-text);width:17px;height:17px}
+html[data-theme=dark] .repeat-control>.ed-icon{color:var(--ed-light)}
+#capture .capture-repeat label,#capture .smart-tool,.life-home-back,#life-back,#brief-plan,#brief-tomorrow,#view-all-btn{display:inline-flex;align-items:center;gap:7px}
+#capture .smart-tool{justify-content:center}
+#capture .smart-tool>i,#capture .capture-repeat label>i,#mind-dump>i,#discover-restore>i,#brief-tomorrow>i{display:inline-grid;place-items:center;flex-shrink:0;line-height:0}
+#capture .smart-tool>i>svg,#capture .capture-repeat label>i>svg,#mind-dump>i>svg,#discover-restore>i>svg,#brief-tomorrow>i>svg{display:block}
+#capture .discover-tip :is(#discover-next,#welcome-dismiss){display:grid;place-items:center;width:44px;height:44px;padding:0;line-height:0}
+#capture .discover-tip :is(#discover-next,#welcome-dismiss) :is(span,i){display:grid;place-items:center;width:20px;height:20px;line-height:0}
+#capture .discover-tip :is(#discover-next,#welcome-dismiss) svg{display:block;width:20px;height:20px;stroke-width:1.8}
+#capture .discover-tip #welcome-try{align-items:center;gap:7px}
+#capture .discover-tip #welcome-try::after{content:"";display:inline-block;width:16px;height:16px;flex:0 0 16px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.cal-period :is(#cal-prev,#cal-next){display:grid;place-items:center;padding:0;width:44px;height:44px;line-height:0}
+.cal-period :is(#cal-prev,#cal-next) .ed-icon{width:20px;height:20px}
+.brief-chevron,.me-chevron,.life-shortcuts b[aria-hidden=true],#life-tools-grid .discover-entry>span:last-child,.discover-feature>span:last-child,.money-picker b[aria-hidden=true]{display:inline-grid;place-items:center;flex:0 0 auto;width:20px;height:20px;line-height:0}
+.brief-chevron,.me-chevron{color:var(--ed-text)}
+html[data-theme=dark] :is(.brief-chevron,.me-chevron){color:var(--ed-light)}
+.me-action .me-chevron svg{color:inherit;width:18px;height:18px}
+.dialog .dialog-head .icon-btn svg{display:block;width:20px;height:20px;margin:0}
+#ask-form button{display:grid;place-items:center}
+#ask-form button>i{display:grid;place-items:center;line-height:0}
+#ask-form button svg{display:block}
+@media(max-width:700px){#capture .capture-repeat .repeat-control{max-width:145px}#save-btn{gap:6px}#save-btn>i,#save-btn>i>svg{width:17px;height:17px}}
+@media(forced-colors:active){.repeat-control>.ed-icon{color:ButtonText}#capture .discover-tip #welcome-try::after{forced-color-adjust:none;background:ButtonText}}
